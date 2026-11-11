@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Awwalul Azmi — Portfolio</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --line:#30363d;
+    --txt:#e6edf3; --mut:#8b949e; --acc:#58a6ff; --acc2:#3fb950; --warn:#d29922;
+    --radius:6px; --radius-lg:10px;
+    --shadow:0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px var(--line);
+    --shadow-lg:0 4px 12px rgba(0,0,0,0.5), 0 0 0 1px var(--acc);
+    --mono:'JetBrains Mono','Fira Code','SF Mono',monospace;
+    --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root{
+      --bg:#ffffff; --panel:#f6f8fa; --panel2:#ffffff; --line:#d0d7de;
+      --txt:#1f2328; --mut:#656d76; --acc:#0969da; --acc2:#1a7f37; --warn:#9a6700;
+      --shadow:0 1px 3px rgba(0,0,0,0.08), 0 0 0 1px var(--line);
+      --shadow-lg:0 4px 12px rgba(0,0,0,0.12), 0 0 0 1px var(--acc);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--txt);
+    font:14px/1.55 var(--sans);
+    max-width:900px; margin:0 auto; padding:0 20px 60px;
+    background-image:
+      radial-gradient(1px 1px at 24px 24px, var(--line) 1px, transparent 0),
+      radial-gradient(1px 1px at 72px 72px, var(--line) 1px, transparent 0);
+    background-size:96px 96px;
+    background-attachment:fixed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid transparent;transition:color .12s,border-color .12s}
+  a:hover{color:var(--acc);border-color:var(--acc)}
+  header{padding:32px 0 18px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .avatar{width:80px;height:80px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex-shrink:0;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;align-self:flex-start;margin-top:2px}
+  .avatar:hover{transform:scale(1.015);box-shadow:var(--shadow-lg)}
+  h1{font:600 26px/1.15 var(--sans);letter-spacing:-0.4px}
+  .role{color:var(--acc);font:500 13px/1.3 var(--mono);margin-top:4px;letter-spacing:0.2px}
+  .contact{color:var(--mut);font-size:12px;margin-top:8px;line-height:1.8;display:flex;flex-wrap:wrap;gap:14px;font-family:var(--sans);align-items:center}
+  .contact-item{display:inline-flex;align-items:center;gap:6px}
+  .contact .icon{width:14px;height:14px;flex-shrink:0;color:var(--mut);transition:color .12s}
+  .contact a{color:var(--mut);border-color:transparent;display:inline-flex;align-items:center}
+  .contact a:hover{color:var(--acc);border-color:var(--acc)}
+  .contact a:hover + .icon, .contact-item:hover .icon{color:var(--acc)}
+  section{margin-top:36px}
+  h2{font:600 18px/1.25 var(--sans);color:var(--txt);border-left:3px solid var(--acc);padding-left:10px;margin-bottom:14px;letter-spacing:-0.2px}
+  h3{font:600 11px/1.3 var(--sans);color:var(--warn);text-transform:uppercase;letter-spacing:0.4px;margin:2px 0 12px}
+  .summary{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;color:var(--txt);box-shadow:var(--shadow);font-size:13.5px;line-height:1.65}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;transition:border-color .12s,box-shadow .12s;box-shadow:var(--shadow)}
+  .card:hover{border-color:var(--acc);box-shadow:var(--shadow-lg)}
+  .card.featured{border-color:var(--warn)}
+  .card.featured:hover{box-shadow:0 4px 12px rgba(0,0,0,0.5), 0 0 0 1px var(--warn);border-color:var(--warn)}
+  .badge{position:absolute;top:-8px;right:10px;background:var(--warn);color:var(--bg);font:600 10px/1 var(--sans);padding:2px 8px;border-radius:999px;letter-spacing:0.4px;text-transform:uppercase;box-shadow:var(--shadow)}
+  .badge.private{background:var(--mut);color:var(--txt);font-size:9px;padding:1px 6px;top:auto;bottom:-8px;right:10px;text-transform:none;font-weight:500}
+  .card h3{font:600 15px/1.25 var(--sans);margin-bottom:4px;color:var(--txt)}
+  .card .lang{font:500 10px/1 var(--mono);color:var(--acc2);text-transform:uppercase;letter-spacing:0.3px}
+  .card p{color:var(--mut);font-size:12.5px;margin:8px 0 10px;line-height:1.55}
+  .card .links{font-size:13px;display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .card .links a{font:500 12px/1 var(--mono);padding:4px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;color:var(--acc);transition:all .12s}
+  .card .links a:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+  .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:2px 8px;font:11px/1 var(--mono);color:var(--mut);margin:3px 4px 0 0;transition:all .12s}
+  .tag:hover{border-color:var(--acc);color:var(--acc)}
+  .skills{display:flex;flex-wrap:wrap;gap:4px}
+  .exp .item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .12s,box-shadow .12s}
+  .exp .item:hover{border-color:var(--acc);box-shadow:var(--shadow)}
+  .exp .item .t{font:600 15px/1.25 var(--sans);color:var(--txt);margin-bottom:1px}
+  .exp .item .m{color:var(--acc);font:500 11px/1 var(--mono);margin-bottom:8px}
+  .exp .item ul{margin:6px 0 0 18px;color:var(--txt);font-size:13px;line-height:1.7}
+  .exp .item li{margin:3px 0}
+  .certs{columns:2;column-gap:24px;font-size:13px;color:var(--txt)}
+  .certs li{margin:6px 0;break-inside:avoid;display:flex;align-items:center;gap:8px;padding-right:4px}
+  .certs li::before{content:'▸';color:var(--acc);font-size:9px}
+  .certbtn{background:transparent;color:var(--acc);border:1px solid var(--line);border-radius:5px;padding:3px 10px;font:500 11px/1 var(--mono);cursor:pointer;margin-left:auto;transition:all .12s}
+  .certbtn:hover{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+  dialog{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--panel);color:var(--txt);padding:20px;max-width:90vw;box-shadow:var(--shadow-lg)}
+  dialog::backdrop{background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:var(--bg);font:600 13px/1 var(--sans);border:none;border-radius:var(--radius);padding:8px 16px;margin-top:12px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg);text-decoration:none;color:var(--bg)}
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font:12px/1.4 var(--mono);text-align:center;letter-spacing:0.2px}
+  @media(max-width:640px){
+    .certs{columns:1}
+    header{padding-top:24px}
+    .avatar{width:64px;height:64px}
+    h1{font-size:22px}
+    .grid{grid-template-columns:1fr}
+    body{padding:0 16px 48px}
+  }
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  section{animation:fadeInUp .3s ease-out backwards}
+  section:nth-child(2){animation-delay:.03s}
+  section:nth-child(3){animation-delay:.06s}
+  section:nth-child(4){animation-delay:.09s}
+  section:nth-child(5){animation-delay:.12s}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="avatar" src="assets/avatar.jpg" alt="Muhammad Awwalul Azmi">
+  <div>
+    <h1>Muhammad Awwalul Azmi</h1>
+    <div class="role">IoT &amp; AI Systems Engineer · Workflow Automation · Backend Development</div>
+    <div class="contact">
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Bekasi Timur, Indonesia</span>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+628****0985">+62-822-9913-0985</a>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <a href="mailto:muhammad.awwalul.azmi@gmail.com">muhammad.awwalul.azmi@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <a href="https://github.com/zalldz" target="_blank" rel="noopener">@zalldz</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>Ringkasan</h2>
+  <div class="summary">
+    Engineer dengan 6+ tahun pengalaman membangun dan mengoperasikan sistem monitoring IoT untuk klien
+    pemerintah &amp; BUMN. Mahir Python, Node.js, JavaScript untuk backend, integrasi API, dan workflow
+    automation. Berpengalaman deploy pipeline AI &amp; automation (n8n, Node-RED), infrastruktur container
+    (Docker), dan framework agentic AI (Hermes-agent). Kuat di LLM integration, prompt engineering, dan
+    end-to-end data flow yang menyambungkan sensor, API, database, dan sistem bisnis.
+  </div>
+</section>
+
+<section>
+  <h2>Project Unggulan</h2>
+
+  <h3 style="font-size:15px;color:var(--warn);margin:6px 0 12px">★ Tier 1 — Unggulan (Featured)</h3>
+  <div class="grid">
+    <div class="card featured">
+          <span class="badge">★ FEATURED</span>
+          <span class="badge private">🔒 Private</span>
+          <span class="lang">Python</span>
+          <h3>kongloswing</h3>
+          <p>Sistem quant day-trading saham IDX — fetch data historis/realtime, backtest pandas, sinyal probabilitas bergerak.</p>
+        </div>
+        <div class="card featured">
+          <span class="badge">★ FEATURED</span>
+          <span class="badge private">🔒 Private</span>
+          <span class="lang">JavaScript</span>
+          <h3>PM53530</h3>
+          <p>Powermeter — baca data Modbus RTU PM5350 lalu teruskan ke MQTT (monitoring daya realtime).</p>
+        </div>
+        <div class="card featured">
+          <span class="badge">★ FEATURED</span>
+          <span class="badge private">🔒 Private</span>
+          <span class="lang">Python</span>
+          <h3>telegram-miniapp</h3>
+          <p>Telegram Mini App (PM2) + stream CCTV RTSP — verifikasi & perbaikan integrasi Home MiniApp.</p>
+        </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--acc2);margin:26px 0 12px">Tier 2 — Penguatan (Depth)</h3>
+  <div class="grid">
+    <div class="card">
+          <span class="lang">Python</span>
+          <span class="badge private">🔒 Private</span>
+          <h3>berus_core</h3>
+          <p>Financial Intelligence & Research System — core library dengan ekstensi ML.</p>
+        </div>
+        <div class="card">
+          <span class="lang">Python</span>
+          <span class="badge private">🔒 Private</span>
+          <h3>claudepredic</h3>
+          <p>IDX quant toolkit — ingest data, backtest, portfolio risk (portorisk.py), ringkasan broker, filter LQ45.</p>
+        </div>
+        <div class="card">
+          <span class="lang">Python</span>
+          <span class="badge private">🔒 Private</span>
+          <h3>stock-prediction</h3>
+          <p>Indonesia stock prediction ML pipeline — ensemble models, walk-forward validation, training di Colab.</p>
+        </div>
+        <div class="card">
+          <span class="lang">Python</span>
+          <h3>rebray</h3>
+          <p>♻️ Recycle Bray — toko 3D printing service: Flask shop, canvas designer produk custom, kalkulator harga STL, admin panel.</p>
+          <div class="links"><a href="https://github.com/zalldz/rebray" target="_blank" rel="noopener">Repo ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="lang">Shell</span>
+          <h3>devops-portfolio</h3>
+          <p>DevOps Learning Path & Homelab Portfolio — otomasi setup server & dokumentasi infra.</p>
+          <div class="links"><a href="https://github.com/zalldz/devops-portfolio" target="_blank" rel="noopener">Repo ↗</a></div>
+        </div>
+        <div class="card">
+          <span class="lang">Kotlin</span>
+          <h3>hermes_pet</h3>
+          <p>Mocipet — pet virtual slime cerdas sebagai overlay Android: ngobrol, lihat layar, kontrol HP, memori.</p>
+          <div class="links"><a href="https://github.com/zalldz/hermes_pet" target="_blank" rel="noopener">Repo ↗</a></div>
+        </div>
+  </div>
+
+  <h3 style="font-size:15px;color:var(--mut);margin:26px 0 12px">Tier 3 — Filler (Side Projects)</h3>
+  <div class="grid">
+    <div class="card">
+      <span class="lang">Python</span>
+      <h3>osint-toolkit</h3>
+      <p>Koleksi tool OSINT untuk reconnaissance &amp; aggregasi data publik.</p>
+      <div class="links"><a href="https://github.com/zalldz/osint-toolkit" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+    <div class="card">
+      <span class="lang">TypeScript</span>
+      <h3>deal-hunter-hub</h3>
+      <p>Agregator &amp; tracker promo/diskon otomatis.</p>
+      <div class="links"><a href="https://github.com/zalldz/deal-hunter-hub" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+    <div class="card">
+      <span class="lang">JavaScript</span>
+      <h3>iot-parking-lot</h3>
+      <p>Sistem monitoring parkir real-time berbasis IoT — kurangi congestion &amp; cari slot kosong.</p>
+      <div class="links"><a href="https://github.com/zalldz/iot-parking-lot" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+    <div class="card">
+      <span class="lang">Go</span>
+      <h3>CLIProxyAPI</h3>
+      <p>Wrap Gemini/Claude/Codex/Qwen CLI jadi API service kompatibel OpenAI — akses model gratis via API.</p>
+      <div class="links"><a href="https://github.com/zalldz/CLIProxyAPI" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+    <div class="card">
+      <span class="lang">Jupyter</span>
+      <h3>LLM-Finetuning</h3>
+      <p>Finetuning LLM dengan PEFT (parameter-efficient).</p>
+      <div class="links"><a href="https://github.com/zalldz/LLM-Finetuning" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+  </div>
+  <p style="color:var(--mut);font-size:12.5px;margin-top:12px">
+    Repo lain (stockbit-quantlab, claude-code-sourcemap, AutoGPT, JagaWeb, chrooted-termux, zero) ada di
+    <a href="https://github.com/zalldz?tab=repositories" target="_blank" rel="noopener">profil GitHub</a>.
+  </p>
+</section>
+
+<section>
+  <h2>Pengalaman</h2>
+  <div class="exp">
+    <div class="item">
+      <div class="t">IoT System Engineer &amp; Fullstack Engineer — PT Saghata Adika Prominensa</div>
+      <div class="m">Feb 2025 – Sekarang</div>
+      <ul>
+        <li>Backend Node.js + PostgreSQL untuk ONLIMO (Online Water Quality Monitoring) di multi-site.</li>
+        <li>Monitor &amp; troubleshoot endpoint IoT &amp; jaringan komunikasi.</li>
+        <li>Delivery end-to-end: vendor hardware, procurement, RAB, supervisi komisioning lapangan.</li>
+        <li>Kelola tender pemerintah (kementerian &amp; instansi) nilai hingga ±IDR 400 juta.</li>
+        <li>Script Python untuk pemrosesan data, integrasi API, laporan kesehatan sistem.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="t">Project Engineer — PT Daun Biru Engineering</div>
+      <div class="m">2019 – Jan 2025</div>
+      <ul>
+        <li>Deploy sistem monitoring IoT: VTFMS, WQMS, ONLIMO, vibration monitoring untuk BUMN.</li>
+        <li>Kelola Linux server, PostgreSQL, aplikasi monitoring untuk uptime &amp; integritas data.</li>
+        <li>Troubleshoot sensor &amp; data logger di remote site (Wakatobi, Jayapura, Kalimantan Timur).</li>
+        <li>Integritas transmisi data via Modbus RTU/TCP &amp; RS-485.</li>
+        <li>Penulis SOP teknis, dokumentasi, &amp; perencanaan biaya (RAB).</li>
+      </ul>
+    </div>
+    <div class="item">
+      <div class="t">Self-Hosted AI &amp; Home Automation Stack (Personal, 2024 – Sekarang)</div>
+      <div class="m">Docker Compose · Home Assistant · n8n · Node-RED · PostgreSQL+pgvector</div>
+      <ul>
+        <li>Stack containerized smart home + automation: HA, Mosquitto, Node-RED, n8n, PostgreSQL.</li>
+        <li>Workflow n8n event-driven + laporan konsumsi energi otomatis.</li>
+        <li>Computer vision (OpenCV, YOLOv8/ONNX) terintegrasi ke HA.</li>
+        <li>pgvector untuk semantic search lokal; eksperimen Hermes-agent &amp; OpenClaw.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Keahlian</h2>
+  <div class="skills">
+    <span class="tag">Python · Flask · FastAPI · pandas · OpenCV · YOLOv8/ONNX</span>
+    <span class="tag">Node.js · REST API · JavaScript</span>
+    <span class="tag">n8n · Node-RED · Hermes-agent · LLM · Prompt Engineering</span>
+    <span class="tag">Docker · Docker Compose · Linux</span>
+    <span class="tag">PostgreSQL · pgvector · query optimization</span>
+    <span class="tag">MQTT · Modbus RTU/TCP · RS-485 · HTTP/REST</span>
+    <span class="tag">Home Assistant · observability · monitoring</span>
+    <span class="tag">Git · SOP authoring · RAB · vendor mgmt</span>
+  </div>
+</section>
+
+<section>
+  <h2>Sertifikasi &amp; Pelatihan</h2>
+  <ul class="certs">
+    <li>Fortinet — Introduction to the Threat Landscape 3.0 (2025) <button class="certbtn" data-src="assets/certs/fortinet.pdf">👁 lihat</button></li>
+    <li>Komdigi — Introduction to Cyber Security &amp; Career Awareness (2025) <button class="certbtn" data-src="assets/certs/cyber-security.pdf">👁 lihat</button></li>
+    <li>Komdigi — Introduction to Cloud Computing (2025) <button class="certbtn" data-src="assets/certs/cloud-computing.pdf">👁 lihat</button></li>
+    <li>Komdigi — AI Fundamentals &amp; Implementation (2025) <button class="certbtn" data-src="assets/certs/ai-implementation.pdf">👁 lihat</button></li>
+    <li>Komdigi — Image Recognition &amp; Speech Recognition (2025) <button class="certbtn" data-src="assets/certs/image-recognition.pdf">👁 lihat</button></li>
+    <li>Komdigi — Personal Data Protection (2025) <button class="certbtn" data-src="assets/certs/personal-data.pdf">👁 lihat</button></li>
+    <li>TROPICAL — TBOSIET / BST Basic Offshore Safety <button class="certbtn" data-src="assets/certs/bst.pdf">👁 lihat</button></li>
+    <li>Course Completion Certificate <button class="certbtn" data-src="assets/certs/course-completion.pdf">👁 lihat</button></li>
+    <li>Basic Fire Safety <button class="certbtn" data-src="assets/certs/basic-fire.png">👁 lihat</button></li>
+  </ul>
+  <a class="btn" href="assets/CV_Awwalul_Azmi.pdf" download>⬇️ Unduh CV (PDF)</a>
+</section>
+
+<dialog id="certModal">
+  <button id="certClose" style="float:right;background:var(--line);color:var(--txt);border:none;border-radius:6px;padding:4px 10px;cursor:pointer">✕ tutup</button>
+  <div id="certBody" style="margin-top:30px;max-width:90vw"></div>
+</dialog>
+<script>
+  const d=document.getElementById('certModal'),body=document.getElementById('certBody');
+  document.querySelectorAll('.certbtn').forEach(b=>b.onclick=()=>{
+    const s=b.dataset.src, ext=s.split('.').pop();
+    body.innerHTML = ext==='png'
+      ? `<img src="${s}" style="max-width:90vw;max-height:80vh">`
+      : `<iframe src="${s}" style="width:80vw;height:80vh;border:none"></iframe>`;
+    d.showModal();
+  });
+  document.getElementById('certClose').onclick=()=>d.close();
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+</script>
+
+<footer>
+  Dibuat lokal · 2026 · Muhammad Awwalul Azmi — portofolio statis, publish mandiri.
+</footer>
+
+</body>
+</html>
