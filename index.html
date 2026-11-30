@@ -239,8 +239,14 @@
     <div class="card">
       <span class="lang">Jupyter</span>
       <h3>LLM-Finetuning</h3>
-      <p>Finetuning LLM dengan PEFT (parameter-efficient).</p>
+      <p>Finetuning LLM dengan PEFT (parameter-efficient). Pipeline end-to-end yang saya jalankan: QLoRA model 1.5B (Dolphin3.0/Qwen2.5) di Colab T4, dataset kustom chat-format, export GGUF Q4_K_M, deploy llama.cpp server di Android/Termux.</p>
       <div class="links"><a href="https://github.com/zalldz/LLM-Finetuning" target="_blank" rel="noopener">Repo ↗</a></div>
+    </div>
+    <div class="card">
+      <span class="lang">Python</span>
+      <h3>RAG Lokal (Datasheet Teknis)</h3>
+      <p>Retrieval-Augmented Generation self-hosted: chunking + embedding dokumen datasheet teknis, API search lokal (FastAPI), diintegrasikan ke workflow n8n sebagai grounding jawaban LLM — semua data tetap on-premise.</p>
+      <div class="links"><a href="https://github.com/zalldz/LLM-Finetuning" target="_blank" rel="noopener">Notebook RAG ↗</a></div>
     </div>
   </div>
   <p style="color:var(--mut);font-size:12.5px;margin-top:12px">
@@ -281,7 +287,9 @@
         <li>Stack containerized smart home + automation: HA, Mosquitto, Node-RED, n8n, PostgreSQL.</li>
         <li>Workflow n8n event-driven + laporan konsumsi energi otomatis.</li>
         <li>Computer vision (OpenCV, YOLOv8/ONNX) terintegrasi ke HA.</li>
-        <li>pgvector untuk semantic search lokal; eksperimen Hermes-agent &amp; OpenClaw.</li>
+        <li>pgvector untuk semantic search lokal; RAG datasheet teknis (chunking + embedding + API search) terhubung ke workflow n8n.</li>
+        <li>Finetuning LLM 1.5B via QLoRA (Colab T4) → GGUF → llama.cpp di Android/Termux sebagai asisten pribadi.</li>
+        <li>Eksperimen Hermes-agent &amp; OpenClaw.</li>
       </ul>
     </div>
   </div>
@@ -292,7 +300,7 @@
   <div class="skills">
     <span class="tag">Python · Flask · FastAPI · pandas · OpenCV · YOLOv8/ONNX</span>
     <span class="tag">Node.js · REST API · JavaScript</span>
-    <span class="tag">n8n · Node-RED · Hermes-agent · LLM · Prompt Engineering</span>
+    <span class="tag">n8n · Node-RED · Hermes-agent · LLM · Prompt Engineering · QLoRA/PEFT · GGUF · RAG</span>
     <span class="tag">Docker · Docker Compose · Linux</span>
     <span class="tag">PostgreSQL · pgvector · query optimization</span>
     <span class="tag">MQTT · Modbus RTU/TCP · RS-485 · HTTP/REST</span>
