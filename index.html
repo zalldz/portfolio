@@ -134,11 +134,11 @@
 <section>
   <h2>Ringkasan</h2>
   <div class="summary">
-    Engineer dengan 6+ tahun pengalaman membangun dan mengoperasikan sistem monitoring IoT untuk klien
-    pemerintah &amp; BUMN. Mahir Python, Node.js, JavaScript untuk backend, integrasi API, dan workflow
-    automation. Berpengalaman deploy pipeline AI &amp; automation (n8n, Node-RED), infrastruktur container
-    (Docker), dan framework agentic AI (Hermes-agent). Kuat di LLM integration, prompt engineering, dan
-    end-to-end data flow yang menyambungkan sensor, API, database, dan sistem bisnis.
+    Data engineer dengan akar 6+ tahun di industri monitoring IoT (klien pemerintah &amp; BUMN): membangun
+    pipeline data end-to-end — akuisisi sensor (Modbus/MQTT), ingestion &amp; modelling di PostgreSQL,
+    ETL terjadwal, QA integritas data, sampai dashboard &amp; pelaporan otomatis. Aktif di ekosistem data/LLM:
+    fine-tuning model kecil (QLoRA→GGUF), RAG on-premise, dan workflow automation (n8n, Node-RED, Docker).
+    Nyaman dari telemetri lapangan sampai training data untuk model.
   </div>
 </section>
 
@@ -148,18 +148,31 @@
   <h3 style="font-size:15px;color:var(--warn);margin:6px 0 12px">★ Tier 1 — Unggulan (Featured)</h3>
   <div class="grid">
     <div class="card featured">
-          <span class="badge">★ FEATURED</span>
-          <span class="badge private">🔒 Private</span>
-          <span class="lang">Python</span>
-          <h3>kongloswing</h3>
-          <p>Sistem quant day-trading saham IDX — fetch data historis/realtime, backtest pandas, sinyal probabilitas bergerak.</p>
-        </div>
+      <span class="badge">★ FEATURED</span>
+      <span class="lang">Python</span>
+      <h3>qlora-gguf-pipeline</h3>
+      <p> Pipeline ML end-to-end: fine-tune LLM 1.5B via QLoRA di Colab T4 gratis (18 mnt, 1.528 sampel), export GGUF Q4_K_M 940MB dgn verifikasi SHA byte-exact, deploy offline di Android. Dataset builder + retry-aware orchestration. <a href="https://github.com/zalldz/qlora-gguf-pipeline" target="_blank" rel="noopener">Repo ↗</a></p>
+    </div>
+    <div class="card featured">
+      <span class="badge">★ FEATURED</span>
+      <span class="badge private">🔒 Private</span>
+      <span class="lang">Python</span>
+      <h3>kongloswing</h3>
+      <p>Sistem quant day-trading saham IDX — fetch data historis/realtime, backtest pandas, sinyal probabilitas bergerak.</p>
+    </div>
         <div class="card featured">
           <span class="badge">★ FEATURED</span>
           <span class="badge private">🔒 Private</span>
           <span class="lang">JavaScript</span>
           <h3>PM53530</h3>
-          <p>Powermeter — baca data Modbus RTU PM5350 lalu teruskan ke MQTT (monitoring daya realtime).</p>
+          <p>Data acquisition pipeline daya: polling Modbus RTU powermeter PM5350 (register parsing + QA integrity) → MQTT broker → persistensi &amp; alerting realtime.</p>
+        </div>
+        <div class="card featured">
+          <span class="badge">★ FEATURED</span>
+          <span class="badge private">🔒 Private</span>
+          <span class="lang">Python</span>
+          <h3>energy-etl</h3>
+          <p>ETL harian konsumsi listrik rumah: harvest meter harian → CSV warehouse → forecast sklearn, laporan otomatis ke Telegram — jalan di homelab sebagai cron.</p>
         </div>
         <div class="card featured">
           <span class="badge">★ FEATURED</span>
@@ -240,7 +253,7 @@
       <span class="lang">Jupyter</span>
       <h3>LLM-Finetuning</h3>
       <p>Finetuning LLM dengan PEFT (parameter-efficient). Pipeline end-to-end yang saya jalankan: QLoRA model 1.5B (Dolphin3.0/Qwen2.5) di Colab T4, dataset kustom chat-format, export GGUF Q4_K_M, deploy llama.cpp server di Android/Termux.</p>
-      <div class="links"><a href="https://github.com/zalldz/LLM-Finetuning" target="_blank" rel="noopener">Repo ↗</a></div>
+      <div class="links"><a href="https://github.com/zalldz/qlora-gguf-pipeline" target="_blank" rel="noopener">Pipeline ↗</a> <a href="https://github.com/zalldz/LLM-Finetuning" target="_blank" rel="noopener">Notebook ↗</a></div>
     </div>
     <div class="card">
       <span class="lang">Python</span>
@@ -298,13 +311,13 @@
 <section>
   <h2>Keahlian</h2>
   <div class="skills">
-    <span class="tag">Python · Flask · FastAPI · pandas · OpenCV · YOLOv8/ONNX</span>
-    <span class="tag">Node.js · REST API · JavaScript</span>
-    <span class="tag">n8n · Node-RED · Hermes-agent · LLM · Prompt Engineering · QLoRA/PEFT · GGUF · RAG</span>
-    <span class="tag">Docker · Docker Compose · Linux</span>
-    <span class="tag">PostgreSQL · pgvector · query optimization</span>
-    <span class="tag">MQTT · Modbus RTU/TCP · RS-485 · HTTP/REST</span>
-    <span class="tag">Home Assistant · observability · monitoring</span>
+    <span class="tag">Python · pandas · ETL · data modelling · Flask · FastAPI</span>
+    <span class="tag">PostgreSQL · pgvector · query optimization · SQLite/FTS5</span>
+    <span class="tag">MQTT · Modbus RTU/TCP · RS-485 · HTTP/REST · sensor ingestion</span>
+    <span class="tag">QLoRA/PEFT · GGUF · RAG · LLM integration · prompt engineering</span>
+    <span class="tag">n8n · Node-RED · Node.js · JavaScript · REST API</span>
+    <span class="tag">Docker · Docker Compose · Linux · cron · systemd</span>
+    <span class="tag">Home Assistant · observability · monitoring · OpenCV · YOLOv8/ONNX</span>
     <span class="tag">Git · SOP authoring · RAB · vendor mgmt</span>
   </div>
 </section>
